@@ -378,8 +378,14 @@
             </div>
         </div>
     </div>
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-    <script type="module">
+const SUPABASE_URL = sb_publishable_3yMpkx70hdPg9oBn6saMEQ_e1937_V-;
+const SUPABASE_ANON_KEY = https://mvzulfpseyztaghiiawv.supabase.co/rest/v1/;
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, getDoc, setDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
