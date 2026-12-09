@@ -1902,5 +1902,22 @@
             window.gameInstance = new HighwayRacingGame();
         });
     </script>
+    
+<!-- DORM? No: 3D CAR RACING DEVICE SYSTEM -->
+<script>
+(function () {
+  let playerID = localStorage.getItem("car_racing_player_id");
+
+  if (!playerID) {
+    playerID = crypto.randomUUID();
+    localStorage.setItem("car_racing_player_id", playerID);
+  }
+
+  window.CAR_RACING_PLAYER_ID = playerID;
+
+  console.log("Player ID:", playerID);
+})();
+</script>
+
 </body>
 </html>
