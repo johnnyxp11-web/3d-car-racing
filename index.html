@@ -21,6 +21,10 @@
             -webkit-user-select: none;
             touch-action: manipulation;
         }
+        input {
+            user-select: text;
+            -webkit-user-select: text;
+        }
         body, html {
             margin: 0;
             padding: 0;
@@ -146,7 +150,7 @@
                 </div>
 
                 <!-- ปุ่มหยุดเกม (Pause) -->
-                <button id="btn-pause" class="pointer-events-auto glass-panel hover:bg-slate-800 active:scale-95 text-white w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center border border-slate-600 transition">
+                <button id="btn-pause" type="button" class="pointer-events-auto glass-panel hover:bg-slate-800 active:scale-95 text-white w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center border border-slate-600 transition">
                     <i class="fa-solid fa-pause text-lg"></i>
                 </button>
             </div>
@@ -161,7 +165,7 @@
 
         <!-- ปุ่มควบคุมซ้าย-ขวา สำหรับมือถือ (และแสดงสถานะบนจอ) -->
         <div class="flex justify-between items-end w-full pb-2 sm:pb-4 px-1 sm:px-6">
-            <button id="btn-left" class="pointer-events-auto control-btn w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center text-white text-3xl sm:text-4xl">
+            <button id="btn-left" type="button" class="pointer-events-auto control-btn w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center text-white text-3xl sm:text-4xl">
                 <i class="fa-solid fa-chevron-left"></i>
             </button>
 
@@ -169,7 +173,7 @@
                 ใช้ปุ่ม <span class="text-cyan-400 font-bold">A / D</span> หรือ <span class="text-cyan-400 font-bold">◀ / ▶</span> เพื่อเปลี่ยนเลน | <span class="text-cyan-400 font-bold">ESC</span> หยุดเกม
             </div>
 
-            <button id="btn-right" class="pointer-events-auto control-btn w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center text-white text-3xl sm:text-4xl">
+            <button id="btn-right" type="button" class="pointer-events-auto control-btn w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center text-white text-3xl sm:text-4xl">
                 <i class="fa-solid fa-chevron-right"></i>
             </button>
         </div>
@@ -211,7 +215,7 @@
                     <span class="text-xs font-bold text-yellow-400 uppercase tracking-wider">
                         <i class="fa-solid fa-globe mr-1 text-cyan-400"></i> GLOBAL TOP 3
                     </span>
-                    <button id="btn-open-leaderboard-menu" class="text-xs text-cyan-400 hover:text-yellow-300 font-bold underline transition">
+                    <button id="btn-open-leaderboard-menu" type="button" class="text-xs text-cyan-400 hover:text-yellow-300 font-bold underline transition">
                         ดูอันดับ TOP 100 <i class="fa-solid fa-arrow-up-right-from-square ml-0.5"></i>
                     </button>
                 </div>
@@ -224,10 +228,10 @@
 
             <!-- ปุ่มเริ่มเกม และ ปุ่มตารางอันดับ -->
             <div class="space-y-2.5">
-                <button id="btn-start" disabled class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed active:scale-98 text-white font-extrabold text-base sm:text-lg tracking-wider shadow-lg shadow-cyan-500/25 disabled:shadow-none transition flex items-center justify-center gap-2">
+                <button id="btn-start" type="button" disabled class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed active:scale-98 text-white font-extrabold text-base sm:text-lg tracking-wider shadow-lg shadow-cyan-500/25 disabled:shadow-none transition flex items-center justify-center gap-2">
                     <i class="fa-solid fa-play"></i> START GAME
                 </button>
-                <button id="btn-leaderboard-main" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-yellow-400/40 text-yellow-300 font-bold text-xs sm:text-sm tracking-wider transition flex items-center justify-center gap-2">
+                <button id="btn-leaderboard-main" type="button" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-yellow-400/40 text-yellow-300 font-bold text-xs sm:text-sm tracking-wider transition flex items-center justify-center gap-2">
                     <i class="fa-solid fa-trophy text-yellow-400"></i> GLOBAL TOP 100 LEADERBOARD
                 </button>
             </div>
@@ -244,11 +248,14 @@
             <p class="text-slate-300 text-sm mb-6">พักเบรกชั่วคราว พร้อมลุยต่อเมื่อไหร่กด Resume</p>
             
             <div class="space-y-3">
-                <button id="btn-resume" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold text-base shadow-lg shadow-emerald-500/25 transition">
+                <button id="btn-resume" type="button" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold text-base shadow-lg shadow-emerald-500/25 transition">
                     <i class="fa-solid fa-play mr-2"></i> RESUME
                 </button>
-                <button id="btn-pause-restart" class="w-full py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-base border border-slate-600 transition">
+                <button id="btn-pause-restart" type="button" class="w-full py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-base border border-slate-600 transition">
                     <i class="fa-solid fa-rotate-right mr-2"></i> RESTART
+                </button>
+                <button id="btn-pause-home" type="button" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 font-bold text-sm border border-slate-700 transition">
+                    <i class="fa-solid fa-house mr-2"></i> กลับหน้าแรก
                 </button>
             </div>
         </div>
@@ -297,7 +304,7 @@
                     <span class="text-xs font-bold text-yellow-400">
                         <i class="fa-solid fa-ranking-star mr-1 text-cyan-400"></i> GLOBAL TOP 3
                     </span>
-                    <button id="btn-open-leaderboard-go" class="text-xs text-cyan-400 hover:text-yellow-300 font-bold underline">
+                    <button id="btn-open-leaderboard-go" type="button" class="text-xs text-cyan-400 hover:text-yellow-300 font-bold underline">
                         ดู TOP 100 ทั้งหมด
                     </button>
                 </div>
@@ -306,10 +313,10 @@
 
             <!-- ปุ่มเล่นอีกครั้ง และ ปุ่มกลับหน้าแรก -->
             <div class="grid grid-cols-2 gap-2.5">
-                <button id="btn-go-home" class="py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-600 text-slate-200 font-extrabold text-sm sm:text-base tracking-wide transition flex items-center justify-center gap-1.5">
+                <button id="btn-go-home" type="button" class="py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-600 text-slate-200 font-extrabold text-sm sm:text-base tracking-wide transition flex items-center justify-center gap-1.5">
                     <i class="fa-solid fa-house"></i> หน้าแรก
                 </button>
-                <button id="btn-restart" class="py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 active:scale-98 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-lg shadow-cyan-500/30 transition flex items-center justify-center gap-1.5">
+                <button id="btn-restart" type="button" class="py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 active:scale-98 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-lg shadow-cyan-500/30 transition flex items-center justify-center gap-1.5">
                     <i class="fa-solid fa-rotate-right"></i> เล่นอีกครั้ง
                 </button>
             </div>
@@ -331,8 +338,8 @@
                     </div>
                     <p class="text-slate-400 text-xs mt-0.5">จัดอันดับนักแข่งที่มีคะแนนสูงสุด 100 อันดับแรกของโลก</p>
                 </div>
-                <button id="btn-refresh-lb" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 text-cyan-300 text-xs font-bold transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-arrows-rotate"></i> รีเฟรช
+                <button id="btn-refresh-lb" type="button" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 text-cyan-300 text-xs font-bold transition flex items-center gap-1.5">
+                    <i id="refresh-lb-icon" class="fa-solid fa-arrows-rotate"></i> รีเฟรช
                 </button>
             </div>
 
@@ -369,30 +376,53 @@
 
             <!-- ปุ่มด้านล่างของหน้า Leaderboard -->
             <div class="grid grid-cols-2 gap-3 pt-1">
-                <button id="btn-lb-home" class="py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-600 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+                <button id="btn-lb-home" type="button" class="py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-600 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
                     <i class="fa-solid fa-house"></i> กลับหน้าแรก
                 </button>
-                <button id="btn-lb-play" class="py-3 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-slate-950 font-black text-xs sm:text-sm shadow-lg shadow-yellow-500/20 transition flex items-center justify-center gap-1.5">
+                <button id="btn-lb-play" type="button" class="py-3 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-slate-950 font-black text-xs sm:text-sm shadow-lg shadow-yellow-500/20 transition flex items-center justify-center gap-1.5">
                     <i class="fa-solid fa-play"></i> เล่นอีกครั้ง
                 </button>
             </div>
         </div>
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+    </div>
 
-const SUPABASE_URL = "https://mvzulfpseyztaghiiawv.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_3yMpkx70hdPg9oBn6saMEQ_e1937_V-";
+    <!-- ระบบจัดการรหัสประจำเครื่องผู้เล่น (Device Player ID) -->
+    <script>
+        (function () {
+            try {
+                let playerID = localStorage.getItem("car_racing_player_id");
+                if (!playerID) {
+                    if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+                        playerID = crypto.randomUUID();
+                    } else {
+                        playerID = "racer-" + Date.now() + "-" + Math.random().toString(36).substring(2, 10);
+                    }
+                    localStorage.setItem("car_racing_player_id", playerID);
+                }
+                window.CAR_RACING_PLAYER_ID = playerID;
+            } catch (e) {
+                window.CAR_RACING_PLAYER_ID = "racer-session-" + Date.now();
+            }
+        })();
+    </script>
 
-const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <script type="module">
+    <!-- ระบบหลักของเกม 3D, Supabase Global Leaderboard และ Firebase Profile -->
+    <script type="module">
+        import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ============================================================================
+        // การเชื่อมต่อฐานข้อมูล SUPABASE (Global Leaderboard & Score Storage)
+        // ============================================================================
+        const SUPABASE_URL = "https://mvzulfpseyztaghiiawv.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_3yMpkx70hdPg9oBn6saMEQ_e1937_V-";
+        const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         /**
          * ============================================================================
          * 3D INFINITE HIGHWAY RACING - CORE ARCHITECTURE
-         * แยกโมดูลการทำงานออกเป็นส่วนๆ อย่างชัดเจนเพื่อความง่ายในการดูแลและพัฒนาต่อยอด
          * ============================================================================
          */
         // 1. ค่าคงที่และการตั้งค่าระบบเกม (Game Configuration)
@@ -418,7 +448,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
              1.5 * CONFIG.LANE_WIDTH
         ];
 
-        // 2. ระบบเสียงสังเคราะห์ Web Audio API (ไม่ต้องพึ่งไฟล์เสียงภายนอก)
+        // 2. ระบบเสียงสังเคราะห์ Web Audio API
         class SoundManager {
             constructor() {
                 this.ctx = null;
@@ -462,62 +492,28 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
             }
         }
 
-        // 3. ระบบฐานข้อมูลออนไลน์ (Global Leaderboard & Player Profile via Firebase Firestore)
-        class const CloudLeaderboardManager = {
-    top100: [],
-    playerName: '',
+        // 3. ระบบฐานข้อมูลออนไลน์ (Supabase สำหรับ Global Top 100 + Firebase & LocalStorage สำหรับโปรไฟล์ผู้เล่น)
+        class CloudLeaderboardManager {
+            constructor() {
+                this.auth = null;
+                this.db = null;
+                this.user = null;
+                this.appId = typeof __app_id !== 'undefined' ? __app_id : 'highway-racing-3d';
+                this.isFirebaseConnected = false;
+                this.isSupabaseConnected = false;
+                this.playerName = '';
+                this.top100 = [];
+                this.onUpdateCallbacks = [];
+                this.realtimeChannel = null;
+            }
 
-    getRankBadge(rank) {
-        if (rank === 1) return '🥇';
-        if (rank === 2) return '🥈';
-        if (rank === 3) return '🥉';
-        return rank <= 100 ? '🏆' : '';
-    },
-
-    async submitScore({ score, distanceKm, maxSpeedKmh }) {
-    const playerID = window.CAR_RACING_PLAYER_ID;
-
-    const { error } = await supabase
-        .from('leaderboard')
-        .insert([{
-            player_id: playerID,
-            player_name: this.playerName || 'Player',
-            score: Math.floor(score),
-            distance: Number(distanceKm),
-            max_speed: Math.round(maxSpeedKmh)
-        }]);
-
-    if (error) {
-        console.error('Save score error:', error);
-        return false;
-    }
-
-    return true;
-},
-
-    async getTop100() {
-        const { data, error } = await supabase
-            .from('leaderboard')
-            .select('*')
-            .order('score', { ascending: false })
-            .limit(100);
-
-        if (error) {
-            console.error('Leaderboard error:', error);
-            return [];
-        }
-
-        this.top100 = data.map(row => ({
-            uid: row.player_id,
-            playerName: row.player_name,
-            score: row.score,
-            distance: Number(row.distance || 0),
-            maxSpeed: row.max_speed || 0
-        }));
-
-        return this.top100;
-    }
-};
+            // ดึงรหัสผู้เล่นปัจจุบัน (ใช้ Firebase UID หากมี มิฉะนั้นใช้ CAR_RACING_PLAYER_ID)
+            getPlayerId() {
+                if (this.user && this.user.uid) {
+                    return this.user.uid;
+                }
+                return window.CAR_RACING_PLAYER_ID || localStorage.getItem('car_racing_player_id') || 'local-racer';
+            }
 
             // ป้ายรางวัลตามอันดับโลก 1-100
             static getRankBadge(rank) {
@@ -535,7 +531,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                 return null;
             }
 
-            // ตรวจสอบความถูกต้องของชื่อผู้เล่น (2-16 ตัวอักษร ปลอดภัยจากอักขระพิเศษอันตราย)
+            // ตรวจสอบความถูกต้องของชื่อผู้เล่น (2-16 ตัวอักษร)
             validatePlayerName(rawName) {
                 if (typeof rawName !== 'string') return { valid: false, clean: '' };
                 const clean = rawName.trim().replace(/[<>\/\\]/g, '');
@@ -544,9 +540,26 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
             }
 
             async init() {
+                // 1) โหลดชื่อผู้เล่นจาก LocalStorage ก่อนเพื่อให้พร้อมใช้งานทันที
                 try {
-                    if (typeof __firebase_config === 'undefined') {
-                        console.warn('Firebase config not found.');
+                    const cachedName = localStorage.getItem('car_racing_player_name');
+                    if (cachedName) {
+                        const check = this.validatePlayerName(cachedName);
+                        if (check.valid) this.playerName = check.clean;
+                    }
+                } catch (e) {}
+
+                // 2) เชื่อมต่อระบบ Firebase โปรไฟล์ผู้เล่นเดิม (หากมี __firebase_config ในสภาพแวดล้อม)
+                await this.initFirebaseProfile();
+
+                // 3) ดึงข้อมูลตารางอันดับ GLOBAL TOP 100 จาก Supabase และเปิดรับอัปเดตเรียลไทม์
+                await this.fetchTop100();
+                this.subscribeSupabaseRealtime();
+            }
+
+            async initFirebaseProfile() {
+                try {
+                    if (typeof __firebase_config === 'undefined' || !__firebase_config) {
                         return;
                     }
                     const firebaseConfig = JSON.parse(__firebase_config);
@@ -554,25 +567,19 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                     this.auth = getAuth(app);
                     this.db = getFirestore(app);
 
-                    // RULE 3: Authenticate ก่อนเข้าถึงฐานข้อมูลเสมอ
                     if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                         await signInWithCustomToken(this.auth, __initial_auth_token);
                     } else {
                         await signInAnonymously(this.auth);
                     }
                     this.user = this.auth.currentUser;
-                    if (!this.user) return;
-
-                    this.isConnected = true;
-
-                    // โหลดชื่อผู้เล่นที่เคยบันทึกไว้ในโปรไฟล์ผู้ใช้
-                    await this.loadSavedPlayerProfile();
-
-                    // ดึงข้อมูลคะแนนผู้เล่นทั้งหมดแบบเรียลไทม์ (RULE 1 & RULE 2)
-                    this.subscribeGlobalLeaderboard();
+                    if (this.user) {
+                        this.isFirebaseConnected = true;
+                        await this.loadSavedPlayerProfile();
+                    }
                 } catch (err) {
-                    console.warn('Running in standalone mode (GitHub Pages / Local):', err);
-                    this.isConnected = false;
+                    console.warn('Firebase profile optional fallback:', err);
+                    this.isFirebaseConnected = false;
                 }
             }
 
@@ -585,10 +592,13 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                         const check = this.validatePlayerName(snap.data().playerName);
                         if (check.valid) {
                             this.playerName = check.clean;
+                            try {
+                                localStorage.setItem('car_racing_player_name', this.playerName);
+                            } catch (e) {}
                         }
                     }
                 } catch (e) {
-                    console.warn('Could not load saved profile:', e);
+                    console.warn('Could not load saved Firebase profile:', e);
                 }
             }
 
@@ -597,6 +607,12 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                 if (!check.valid) return false;
                 this.playerName = check.clean;
 
+                // บันทึกลง LocalStorage เสมอ
+                try {
+                    localStorage.setItem('car_racing_player_name', this.playerName);
+                } catch (e) {}
+
+                // บันทึกลง Firebase โปรไฟล์ผู้เล่นเดิมหากเชื่อมต่ออยู่
                 if (this.db && this.user) {
                     try {
                         const profileRef = doc(this.db, 'artifacts', this.appId, 'users', this.user.uid, 'profile', 'info');
@@ -605,45 +621,97 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                             updatedAt: Date.now()
                         }, { merge: true });
                     } catch (e) {
-                        console.warn('Could not save player name:', e);
+                        console.warn('Could not save player name to Firebase:', e);
                     }
                 }
+
+                // อัปเดตชื่อในตาราง Supabase ของผู้เล่นคนนี้ด้วย (ถ้ามีสถิติอยู่แล้ว)
+                try {
+                    const playerId = this.getPlayerId();
+                    await supabase
+                        .from('leaderboard')
+                        .update({ player_name: this.playerName })
+                        .eq('player_id', playerId);
+                } catch (e) {}
+
                 return true;
             }
 
-            subscribeGlobalLeaderboard() {
-                if (!this.db || !this.user) return;
-                // RULE 1: Public collection path สำหรับแชร์ตารางคะแนนร่วมกันทุกคน
-                const scoresCol = collection(this.db, 'artifacts', this.appId, 'public', 'data', 'global_leaderboard');
-                
-                // RULE 2: ดึงข้อมูลทั้งหมดแล้วเรียงลำดับใน JavaScript
-                onSnapshot(scoresCol, (snapshot) => {
-                    const entries = [];
-                    snapshot.forEach((docSnap) => {
-                        const d = docSnap.data();
-                        if (d && typeof d.score === 'number' && typeof d.playerName === 'string') {
-                            entries.push({
-                                uid: docSnap.id,
-                                playerName: d.playerName,
-                                score: Math.floor(d.score),
-                                distance: Number(d.distance) || 0,
-                                maxSpeed: Math.round(Number(d.maxSpeed) || CONFIG.BASE_SPEED_KMH),
-                                updatedAt: d.updatedAt || 0
-                            });
+            // ดึงข้อมูล GLOBAL TOP 100 จาก Supabase
+            async fetchTop100() {
+                try {
+                    const { data, error } = await supabase
+                        .from('leaderboard')
+                        .select('*')
+                        .order('score', { ascending: false })
+                        .order('distance', { ascending: false })
+                        .limit(100);
+
+                    if (error) {
+                        console.error('Supabase fetchTop100 error:', error);
+                        this.isSupabaseConnected = false;
+                        this.notifyUpdate();
+                        return this.top100;
+                    }
+
+                    this.isSupabaseConnected = true;
+
+                    // จัดกลุ่มและป้องกันข้อมูลซ้ำซ้อนต่อ 1 player_id (แสดงสถิติสูงสุดของผู้เล่นแต่ละคน)
+                    const bestByPlayer = new Map();
+                    (data || []).forEach((row) => {
+                        const pid = row.player_id || `row-${row.id || Math.random()}`;
+                        const entry = {
+                            uid: pid,
+                            playerName: row.player_name || 'Player',
+                            score: Math.floor(Number(row.score) || 0),
+                            distance: Number(row.distance) || 0,
+                            maxSpeed: Math.round(Number(row.max_speed) || CONFIG.BASE_SPEED_KMH)
+                        };
+
+                        if (!bestByPlayer.has(pid)) {
+                            bestByPlayer.set(pid, entry);
+                        } else {
+                            const prev = bestByPlayer.get(pid);
+                            if (entry.score > prev.score || (entry.score === prev.score && entry.distance > prev.distance)) {
+                                bestByPlayer.set(pid, entry);
+                            }
                         }
                     });
 
-                    // เรียงคะแนนจากมากไปน้อย หากคะแนนเท่ากันให้ผู้ที่ขับระยะทางได้ไกลกว่าอยู่สูงกว่า
-                    entries.sort((a, b) => {
+                    const sorted = Array.from(bestByPlayer.values()).sort((a, b) => {
                         if (b.score !== a.score) return b.score - a.score;
                         return b.distance - a.distance;
                     });
 
-                    this.top100 = entries.slice(0, 100);
-                    this.onUpdateCallbacks.forEach(cb => cb(this.top100));
-                }, (error) => {
-                    console.error('Leaderboard listener error:', error);
-                });
+                    this.top100 = sorted.slice(0, 100);
+                    this.notifyUpdate();
+                    return this.top100;
+                } catch (err) {
+                    console.error('Unexpected Supabase error:', err);
+                    this.isSupabaseConnected = false;
+                    this.notifyUpdate();
+                    return this.top100;
+                }
+            }
+
+            subscribeSupabaseRealtime() {
+                try {
+                    if (this.realtimeChannel) {
+                        supabase.removeChannel(this.realtimeChannel);
+                    }
+                    this.realtimeChannel = supabase
+                        .channel('public:leaderboard')
+                        .on('postgres_changes', { event: '*', schema: 'public', table: 'leaderboard' }, () => {
+                            this.fetchTop100();
+                        })
+                        .subscribe();
+                } catch (e) {
+                    console.warn('Supabase realtime subscription skipped:', e);
+                }
+            }
+
+            notifyUpdate() {
+                this.onUpdateCallbacks.forEach(cb => cb(this.top100));
             }
 
             onLeaderboardUpdate(callback) {
@@ -651,7 +719,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                 if (this.top100.length > 0) callback(this.top100);
             }
 
-            // บันทึกคะแนนลงฐานข้อมูลพร้อมตรวจสอบความสมเหตุสมผลเพื่อป้องกันการส่งคะแนนปลอม
+            // บันทึกคะแนนลงฐานข้อมูล Supabase พร้อมตรวจสอบสถิติสูงสุดของแต่ละผู้เล่น
             async submitScore({ score, distanceKm, maxSpeedKmh, runDurationSec }) {
                 const nameCheck = this.validatePlayerName(this.playerName);
                 if (!nameCheck.valid) return { saved: false, isNewBest: false, reason: 'invalid_name' };
@@ -660,90 +728,88 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                 const cleanDistance = Math.max(0, parseFloat(distanceKm.toFixed(2)));
                 const cleanMaxSpeed = Math.max(CONFIG.BASE_SPEED_KMH, Math.round(maxSpeedKmh));
 
-                // ระบบตรวจสอบความสมเหตุสมผลของข้อมูล (Anti-Cheat Sanity Check)
+                // ตรวจสอบความสมเหตุสมผลของคะแนน (Anti-Cheat Sanity Check)
                 const expectedMilestoneSpeed = CONFIG.BASE_SPEED_KMH + Math.floor(cleanDistance / CONFIG.KM_PER_SPEED_STEP) * CONFIG.SPEED_INCREMENT_KMH;
                 const maxPossibleScore = Math.ceil(cleanDistance * expectedMilestoneSpeed * 25 + 15000);
                 if (cleanScore > maxPossibleScore || runDurationSec < 0.5) {
                     return { saved: false, isNewBest: false, reason: 'validation_failed' };
                 }
 
-                // กรณีเปิดเล่นบน GitHub Pages หรือสภาพแวดล้อมที่ยังไม่ได้เชื่อมต่อ Firebase
-                if (!this.db || !this.user) {
-                    const sessionUid = this.user?.uid || 'local-racer';
-                    const existingIdx = this.top100.findIndex(item => item.uid === sessionUid);
-                    let isNewBest = true;
-
-                    if (existingIdx !== -1) {
-                        const prev = this.top100[existingIdx];
-                        if (cleanScore < prev.score || (cleanScore === prev.score && cleanDistance <= prev.distance)) {
-                            isNewBest = false;
-                            this.top100[existingIdx].playerName = nameCheck.clean;
-                        } else {
-                            this.top100[existingIdx] = {
-                                uid: sessionUid,
-                                playerName: nameCheck.clean,
-                                score: cleanScore,
-                                distance: cleanDistance,
-                                maxSpeed: cleanMaxSpeed,
-                                updatedAt: Date.now()
-                            };
-                        }
-                    } else {
-                        this.top100.push({
-                            uid: sessionUid,
-                            playerName: nameCheck.clean,
-                            score: cleanScore,
-                            distance: cleanDistance,
-                            maxSpeed: cleanMaxSpeed,
-                            updatedAt: Date.now()
-                        });
-                    }
-
-                    this.top100.sort((a, b) => (b.score !== a.score ? b.score - a.score : b.distance - a.distance));
-                    this.top100 = this.top100.slice(0, 100);
-                    this.onUpdateCallbacks.forEach(cb => cb(this.top100));
-                    return { saved: true, isNewBest, mode: 'standalone' };
-                }
+                const playerId = this.getPlayerId();
 
                 try {
-                    const userScoreRef = doc(this.db, 'artifacts', this.appId, 'public', 'data', 'global_leaderboard', this.user.uid);
-                    const existingSnap = await getDoc(userScoreRef);
+                    // ตรวจสอบสถิติเดิมของผู้เล่นคนนี้ใน Supabase
+                    const { data: existingRows, error: fetchErr } = await supabase
+                        .from('leaderboard')
+                        .select('*')
+                        .eq('player_id', playerId)
+                        .order('score', { ascending: false })
+                        .limit(1);
 
-                    let shouldUpdate = true;
+                    if (fetchErr) {
+                        console.error('Supabase check existing score error:', fetchErr);
+                    }
+
                     let isNewBest = true;
 
-                    if (existingSnap.exists()) {
-                        const prev = existingSnap.data();
-                        const prevScore = Number(prev.score) || 0;
+                    if (existingRows && existingRows.length > 0) {
+                        const prev = existingRows[0];
+                        const prevScore = Math.floor(Number(prev.score) || 0);
                         const prevDist = Number(prev.distance) || 0;
 
-                        // อัปเดตเฉพาะเมื่อคะแนนใหม่สูงกว่าเดิม หรือคะแนนเท่ากันแต่ระยะทางไกลกว่าเดิม
                         if (cleanScore < prevScore || (cleanScore === prevScore && cleanDistance <= prevDist)) {
-                            shouldUpdate = false;
+                            // ไม่ทำลายสถิติเดิม แต่จะอัปเดตชื่อล่าสุดให้ตรงกัน
                             isNewBest = false;
-                        }
-                    }
+                            await supabase
+                                .from('leaderboard')
+                                .update({ player_name: nameCheck.clean })
+                                .eq('player_id', playerId);
 
-                    if (shouldUpdate) {
-                        await setDoc(userScoreRef, {
-                            uid: this.user.uid,
-                            playerName: nameCheck.clean,
-                            score: cleanScore,
-                            distance: cleanDistance,
-                            maxSpeed: cleanMaxSpeed,
-                            updatedAt: Date.now()
-                        });
-                        return { saved: true, isNewBest: true };
+                            await this.fetchTop100();
+                            return { saved: true, isNewBest: false };
+                        } else {
+                            // ทำลายสถิติเดิม: อัปเดตแถวข้อมูลเดิมของ player_id นี้
+                            const { error: updateErr } = await supabase
+                                .from('leaderboard')
+                                .update({
+                                    player_name: nameCheck.clean,
+                                    score: cleanScore,
+                                    distance: cleanDistance,
+                                    max_speed: cleanMaxSpeed
+                                })
+                                .eq('player_id', playerId);
+
+                            if (updateErr) {
+                                console.error('Supabase update score error:', updateErr);
+                                return { saved: false, isNewBest: false, reason: 'supabase_update_error' };
+                            }
+
+                            await this.fetchTop100();
+                            return { saved: true, isNewBest: true };
+                        }
                     } else {
-                        // อัปเดตชื่อล่าสุดให้ตรงกับสถิติเดิม
-                        await setDoc(userScoreRef, {
-                            playerName: nameCheck.clean
-                        }, { merge: true });
-                        return { saved: true, isNewBest: false };
+                        // ผู้เล่นใหม่: เพิ่มข้อมูลลงตาราง leaderboard
+                        const { error: insertErr } = await supabase
+                            .from('leaderboard')
+                            .insert([{
+                                player_id: playerId,
+                                player_name: nameCheck.clean,
+                                score: cleanScore,
+                                distance: cleanDistance,
+                                max_speed: cleanMaxSpeed
+                            }]);
+
+                        if (insertErr) {
+                            console.error('Supabase insert score error:', insertErr);
+                            return { saved: false, isNewBest: false, reason: 'supabase_insert_error' };
+                        }
+
+                        await this.fetchTop100();
+                        return { saved: true, isNewBest: true };
                     }
                 } catch (err) {
-                    console.error('Submit score error:', err);
-                    return { saved: false, isNewBest: false, reason: 'error' };
+                    console.error('Submit score exception:', err);
+                    return { saved: false, isNewBest: false, reason: 'exception' };
                 }
             }
 
@@ -835,7 +901,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                 return car;
             }
 
-            // รถจราจร 4 ประเภท: sedan (รถเก๋ง), pickup (รถกระบะ), van (รถตู้), truck (รถบรรทุก)
+            // รถจราจร 4 ประเภท: sedan, pickup, van, truck
             static createTrafficVehicle(type) {
                 const vehicle = new THREE.Group();
                 const colors = [0xef4444, 0xf59e0b, 0x10b981, 0x8b5cf6, 0xec4899, 0xe2e8f0, 0x64748b, 0x3b82f6];
@@ -876,11 +942,9 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                 } 
                 else if (type === 'truck') {
                     width = 2.35; length = 7.6;
-                    // หัวลาก
                     const cab = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.1, 2.0), paintMat);
                     cab.position.set(0, 1.45, -2.6);
                     cab.castShadow = true;
-                    // ตู้คอนเทนเนอร์
                     const cargoColors = [0xf8fafc, 0xfbbf24, 0x38bdf8, 0x94a3b8];
                     const cargoMat = new THREE.MeshStandardMaterial({ 
                         color: cargoColors[Math.floor(Math.random() * cargoColors.length)], 
@@ -892,7 +956,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                     vehicle.add(cab, cargo);
                 }
 
-                // ไฟท้ายรถจราจร
                 const tail = new THREE.Mesh(
                     new THREE.BoxGeometry(width * 0.8, 0.18, 0.1),
                     new THREE.MeshBasicMaterial({ color: 0xff2a2a })
@@ -900,7 +963,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                 tail.position.set(0, 0.75, length / 2 + 0.02);
                 vehicle.add(tail);
 
-                // ล้อรถ
                 const wheelZ = type === 'truck' ? [-2.6, 0.2, 2.6] : [-length * 0.32, length * 0.32];
                 wheelZ.forEach(z => {
                     const wL = this.createWheel();
@@ -922,7 +984,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                 const width = 2.15;
                 const length = 5.4;
 
-                // ตัวถังรถบรรทุกกู้ภัยสีส้ม-ดำ
                 const bodyMat = new THREE.MeshStandardMaterial({ color: 0xf97316, metalness: 0.4, roughness: 0.35 });
                 const darkMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.7 });
                 const stripeMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
@@ -938,14 +999,12 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                 const windshield = new THREE.Mesh(new THREE.BoxGeometry(width * 0.88, 0.55, 1.75), darkMat);
                 windshield.position.set(0, 1.72, -1.32);
 
-                // แถบสะท้อนแสงเตือนภัยด้านหลังรถ
                 const hazardBoard = new THREE.Mesh(new THREE.BoxGeometry(width * 0.95, 0.85, 0.2), stripeMat);
                 hazardBoard.position.set(0, 1.55, length / 2 + 0.05);
 
                 const hazardStripe = new THREE.Mesh(new THREE.BoxGeometry(width * 0.85, 0.35, 0.22), darkMat);
                 hazardStripe.position.set(0, 1.55, length / 2 + 0.06);
 
-                // ไฟไซเรนบนหลังคา
                 const beaconBase = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.14, 0.35), darkMat);
                 beaconBase.position.set(0, 2.16, -1.2);
                 const beaconLight = new THREE.Mesh(
@@ -956,7 +1015,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
                 vehicle.add(chassis, cab, windshield, hazardBoard, hazardStripe, beaconBase, beaconLight);
 
-                // ล้อรถ 4 ล้อ
                 [-length * 0.32, length * 0.32].forEach(z => {
                     const wL = this.createWheel();
                     wL.position.set(-width / 2, 0.42, z);
@@ -981,7 +1039,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
             }
 
             initSegments() {
-                // สร้างพื้นผิวถนน 4 เลน เส้นแบ่งเลน และขอบทาง
                 const roadGeo = new THREE.PlaneGeometry(CONFIG.ROAD_WIDTH, CONFIG.SEGMENT_LENGTH);
                 const roadMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.85 });
 
@@ -1000,19 +1057,16 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                 for (let i = 0; i < CONFIG.SEGMENT_COUNT; i++) {
                     const seg = new THREE.Group();
 
-                    // พื้นหญ้าข้างทาง
                     const grass = new THREE.Mesh(grassGeo, grassMat);
                     grass.rotation.x = -Math.PI / 2;
                     grass.position.y = -0.05;
                     seg.add(grass);
 
-                    // พื้นถนน
                     const road = new THREE.Mesh(roadGeo, roadMat);
                     road.rotation.x = -Math.PI / 2;
                     road.receiveShadow = true;
                     seg.add(road);
 
-                    // แบริเออร์ขอบถนนซ้าย-ขวา
                     const leftBarrier = new THREE.Mesh(barrierGeo, barrierMat);
                     leftBarrier.position.set(-CONFIG.ROAD_WIDTH / 2 - 0.3, 0.5, 0);
                     leftBarrier.castShadow = true;
@@ -1022,7 +1076,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                     rightBarrier.castShadow = true;
                     seg.add(leftBarrier, rightBarrier);
 
-                    // เส้นขอบถนนสีเหลือง
                     const leftEdge = new THREE.Mesh(edgeGeo, edgeMat);
                     leftEdge.rotation.x = -Math.PI / 2;
                     leftEdge.position.set(-CONFIG.ROAD_WIDTH / 2 + 0.25, 0.02, 0);
@@ -1032,7 +1085,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                     rightEdge.position.set(CONFIG.ROAD_WIDTH / 2 - 0.25, 0.02, 0);
                     seg.add(leftEdge, rightEdge);
 
-                    // เส้นประแบ่ง 4 เลน (3 แนวเส้น)
                     const laneDividers = [-CONFIG.LANE_WIDTH, 0, CONFIG.LANE_WIDTH];
                     laneDividers.forEach(xPos => {
                         for (let zOff = -CONFIG.SEGMENT_LENGTH / 2 + 5; zOff < CONFIG.SEGMENT_LENGTH / 2; zOff += 10) {
@@ -1043,7 +1095,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                         }
                     });
 
-                    // สิ่งแวดล้อมข้างทาง (ต้นไม้ อาคาร เสาไฟ)
                     this.populateScenery(seg);
 
                     seg.position.z = -i * CONFIG.SEGMENT_LENGTH;
@@ -1059,7 +1110,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                 const bulbMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
 
                 for (let side of [-1, 1]) {
-                    // เสาไฟทางหลวง
                     const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.15, 7, 8), poleMat);
                     pole.position.set(side * (CONFIG.ROAD_WIDTH / 2 + 1.2), 3.5, 0);
                     const arm = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.12, 0.12), poleMat);
@@ -1068,13 +1118,11 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                     bulb.position.set(side * (CONFIG.ROAD_WIDTH / 2 - 0.6), 6.82, 0);
                     segment.add(pole, arm, bulb);
 
-                    // ต้นไม้และอาคารสุ่มตามข้างทาง
                     for (let j = 0; j < 3; j++) {
                         const zPos = (Math.random() - 0.5) * CONFIG.SEGMENT_LENGTH;
                         const xDist = CONFIG.ROAD_WIDTH / 2 + 5 + Math.random() * 28;
 
                         if (Math.random() > 0.35) {
-                            // ต้นไม้
                             const tree = new THREE.Group();
                             const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.4, 2.2, 8), trunkMat);
                             trunk.position.y = 1.1;
@@ -1084,7 +1132,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                             tree.position.set(side * xDist, 0, zPos);
                             segment.add(tree);
                         } else {
-                            // อาคารสมัยใหม่
                             const h = 8 + Math.random() * 18;
                             const w = 5 + Math.random() * 6;
                             const bColors = [0x475569, 0x334155, 0x64748b, 0x1e293b];
@@ -1104,7 +1151,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                 const totalLength = CONFIG.SEGMENT_COUNT * CONFIG.SEGMENT_LENGTH;
                 for (let seg of this.segments) {
                     seg.position.z += moveDistance;
-                    // เมื่อท่อนถนนเลยกล้องไปด้านหลัง ให้ย้ายไปต่อด้านหน้าสุดทันที
                     if (seg.position.z > CONFIG.SEGMENT_LENGTH) {
                         seg.position.z -= totalLength;
                     }
@@ -1136,10 +1182,9 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                 this.lastSpawnLane = -1;
             }
 
-            // ตรวจสอบว่าตำแหน่งที่จะสร้างรถปลอดภัย มีระยะห่างเหมาะสม และไม่เรียงปิดเลนจนไม่มีช่องหลบ
             canSpawnInLane(laneIdx, spawnZ) {
-                const minSameLaneGap = 48; // ระยะห่างขั้นต่ำในเลนเดียวกันป้องกันรถซ้อนหรือชิดเกินไป
-                const minAdjacentLaneGap = 24; // ระยะห่างแนวตั้งเทียบกับเลนข้างเคียงป้องกันกำแพงรถเรียงหน้ากระดาน
+                const minSameLaneGap = 48;
+                const minAdjacentLaneGap = 24;
 
                 for (const v of this.vehicles) {
                     const dz = Math.abs(v.mesh.position.z - spawnZ);
@@ -1155,12 +1200,10 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                     if (obs.lane === laneIdx) {
                         if (dz < minSameLaneGap + 20) return false;
                     } else if (dz < 38) {
-                        // เว้นพื้นที่โล่งรอบรถสิ่งกีดขวางพิเศษให้ผู้เล่นเปลี่ยนเลนหลบได้สะดวก
                         return false;
                     }
                 }
 
-                // ตรวจสอบภาพรวมทุกเลนในรัศมีใกล้เคียง: ต้องเหลือเลนว่างอย่างน้อย 2 เลนเสมอ (ห้ามเรียงขวางทุกเลน)
                 let occupiedLanes = new Set();
                 for (const v of this.vehicles) {
                     if (Math.abs(v.mesh.position.z - spawnZ) < 36) {
@@ -1178,9 +1221,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                 return occupiedLanes.size <= 2;
             }
 
-            // สร้างรถสิ่งกีดขวางพิเศษ 1 คันต่อระยะทาง 1 กิโลเมตร พร้อมระยะเตือนล่วงหน้าอย่างน้อย 100 เมตร
             spawnObstacleVehicle(playerSpeedKmh) {
-                // กำหนดระยะเกิดด้านหน้าอย่างน้อย 180-240 หน่วย (เทียบเท่าระยะเตือนล่วงหน้า > 100 เมตร)
                 const lookaheadDist = Math.max(185, Math.min(250, playerSpeedKmh * CONFIG.WORLD_SCALE * 3.2));
                 const baseSpawnZ = -lookaheadDist;
                 const lanes = [0, 1, 2, 3].sort(() => Math.random() - 0.5);
@@ -1207,12 +1248,10 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
             }
 
             spawnVehicle(playerSpeedKmh, distanceKm) {
-                // จำกัดจำนวนรถที่มองเห็นบนถนนพร้อมกันไม่เกิน 6-8 คัน (ลดความหนาแน่นลง 60%)
                 const maxActiveVehicles = Math.min(8, 6 + Math.floor(distanceKm / 4));
                 if (this.vehicles.length >= maxActiveVehicles) return;
 
                 const spawnZ = -255;
-                // สุ่มเลนอย่างเป็นธรรมชาติ โดยหลีกเลี่ยงการสร้างในเลนเดิมซ้ำติดกันทันที
                 const lanes = [0, 1, 2, 3]
                     .filter(l => l !== this.lastSpawnLane || Math.random() < 0.2)
                     .sort(() => Math.random() - 0.5);
@@ -1275,7 +1314,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
             }
 
             update(dt, playerSpeedKmh, distanceKm) {
-                // ลดอัตราการเกิดรถลง 60% และค่อยๆ ปรับตามความเร็วโดยยังเว้นช่องให้หลบได้จริง
                 const speedFactor = Math.min(1.6, 1 + (playerSpeedKmh - CONFIG.BASE_SPEED_KMH) * 0.004);
                 const spawnInterval = Math.max(1.35, 2.6 / speedFactor);
 
@@ -1293,7 +1331,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
                 const playerWorldSpeed = playerSpeedKmh * CONFIG.WORLD_SCALE;
 
-                // อัปเดตตำแหน่งและการเปลี่ยนเลนของรถจราจร
                 for (let i = this.vehicles.length - 1; i >= 0; i--) {
                     const v = this.vehicles[i];
                     const trafficWorldSpeed = v.speedKmh * CONFIG.WORLD_SCALE;
@@ -1301,7 +1338,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                     const relativeSpeed = playerWorldSpeed - trafficWorldSpeed;
                     v.mesh.position.z += relativeSpeed * dt;
 
-                    // ระบบเปลี่ยนเลนอย่างปลอดภัย (ไม่เปลี่ยนไปปิดช่องหลบของผู้เล่น)
                     v.laneChangeCooldown -= dt;
                     if (v.laneChangeCooldown <= 0 && v.lane === v.targetLane && v.mesh.position.z < -65) {
                         v.laneChangeCooldown = 4 + Math.random() * 4;
@@ -1316,7 +1352,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                         }
                     }
 
-                    // เคลื่อนที่เข้าหาเลนเป้าหมายอย่างนุ่มนวล
                     const targetX = LANE_POSITIONS[v.targetLane];
                     const diffX = targetX - v.mesh.position.x;
                     if (Math.abs(diffX) > 0.02) {
@@ -1328,19 +1363,16 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                         v.mesh.rotation.y = 0;
                     }
 
-                    // ลบรถที่เลยกล้องไปแล้ว
                     if (v.mesh.position.z > 30 || v.mesh.position.z < -330) {
                         this.scene.remove(v.mesh);
                         this.vehicles.splice(i, 1);
                     }
                 }
 
-                // อัปเดตตำแหน่งรถสิ่งกีดขวางและไฟไซเรนกะพริบเตือนภัย
                 for (let i = this.obstacles.length - 1; i >= 0; i--) {
                     const obs = this.obstacles[i];
                     obs.mesh.position.z += playerWorldSpeed * dt;
 
-                    // เอฟเฟกต์ไฟไซเรนกะพริบสีแดง-เหลือง
                     obs.blinkTimer += dt * 10;
                     if (obs.mesh.userData.beaconLight) {
                         const isRed = Math.sin(obs.blinkTimer) > 0;
@@ -1353,7 +1385,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                     }
                 }
 
-                // อัปเดตเหรียญรางวัล
                 for (let i = this.coins.length - 1; i >= 0; i--) {
                     const coin = this.coins[i];
                     coin.position.z += playerWorldSpeed * dt;
@@ -1373,12 +1404,12 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                 this.container = document.getElementById('game-container');
                 this.sound = new SoundManager();
                 this.cloud = new CloudLeaderboardManager();
-                this.cloud = CloudLeaderboardManager;
+                
                 // สถานะเกม: 'MENU', 'PLAYING', 'PAUSED', 'GAMEOVER'
                 this.state = 'MENU';
                 
                 // ตัวแปรสถิติการเล่น
-                this.currentLane = 1; // เริ่มต้นเลนที่ 2 (จากซ้าย 0,1,2,3)
+                this.currentLane = 1;
                 this.speedKmh = CONFIG.BASE_SPEED_KMH;
                 this.maxSpeedKmh = CONFIG.BASE_SPEED_KMH;
                 this.distanceKm = 0;
@@ -1407,14 +1438,12 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
                 await this.cloud.init();
 
-                // เติมชื่อผู้เล่นที่เคยบันทึกไว้ลงในช่องกรอกชื่ออัตโนมัติ
                 if (this.cloud.playerName) {
                     const input = document.getElementById('player-name-input');
                     input.value = this.cloud.playerName;
                     this.validateNameInputUI();
                 }
 
-                // แสดงสถานะเมื่อเชื่อมต่อฐานข้อมูลเสร็จแม้ยังไม่มีข้อมูลในตาราง
                 if (this.cloud.top100.length === 0) {
                     this.renderLeaderboardViews([]);
                 }
@@ -1452,7 +1481,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
             initThree() {
                 this.scene = new THREE.Scene();
                 this.scene.background = new THREE.Color(0x0f172a);
-                // หมอกไกลๆ เพื่อความสมจริงและซ่อนขอบถนนที่กำลังสร้าง
                 this.scene.fog = new THREE.FogExp2(0x1e293b, 0.0055);
 
                 this.camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 350);
@@ -1461,12 +1489,11 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
                 this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
                 this.renderer.setSize(window.innerWidth, window.innerHeight);
-                this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // ปรับให้ลื่นบนมือถือ
+                this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
                 this.renderer.shadowMap.enabled = true;
                 this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
                 this.container.appendChild(this.renderer.domElement);
 
-                // ระบบแสงสว่าง
                 const ambientLight = new THREE.HemisphereLight(0xbae6fd, 0x1e293b, 0.85);
                 this.scene.add(ambientLight);
 
@@ -1492,7 +1519,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
             }
 
             async startGame() {
-                // ตรวจสอบชื่อผู้เล่นก่อนเริ่มเกมเสมอ (ห้ามเริ่มหากชื่อว่างหรือไม่ครบ 2-16 ตัวอักษร)
                 const input = document.getElementById('player-name-input');
                 const check = this.validateNameInputUI();
                 if (!check.valid) {
@@ -1501,14 +1527,13 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                     return;
                 }
 
-                // บันทึกชื่อผู้เล่นไว้ใช้ในการเล่นครั้งถัดไป
                 await this.cloud.savePlayerName(check.clean);
 
                 this.sound.init();
                 this.state = 'PLAYING';
                 this.runStartTime = performance.now();
+                this.lastTime = performance.now();
                 
-                // รีเซ็ตค่าเริ่มต้นตามกติกา: เริ่มที่ 40 กม./ชม.
                 this.currentLane = 1;
                 this.speedKmh = CONFIG.BASE_SPEED_KMH;
                 this.maxSpeedKmh = CONFIG.BASE_SPEED_KMH;
@@ -1522,7 +1547,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                 this.playerCar.rotation.set(0, 0, 0);
                 this.traffic.reset();
 
-                // สลับหน้าจอ UI
                 document.getElementById('start-screen').classList.add('hidden');
                 document.getElementById('gameover-screen').classList.add('hidden');
                 document.getElementById('pause-screen').classList.add('hidden');
@@ -1533,23 +1557,41 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                 this.updateHUD();
             }
 
-            openLeaderboardModal() {
-                this.renderLeaderboardViews(this.cloud.top100);
+            async openLeaderboardModal() {
                 document.getElementById('leaderboard-screen').classList.remove('hidden');
+                this.renderLeaderboardViews(this.cloud.top100);
+                await this.refreshLeaderboardData();
             }
 
             closeLeaderboardModal() {
                 document.getElementById('leaderboard-screen').classList.add('hidden');
             }
 
+            async refreshLeaderboardData() {
+                const btn = document.getElementById('btn-refresh-lb');
+                const icon = document.getElementById('refresh-lb-icon');
+                if (btn) btn.disabled = true;
+                if (icon) icon.classList.add('fa-spin');
+
+                try {
+                    const data = await this.cloud.fetchTop100();
+                    this.renderLeaderboardViews(data);
+                } finally {
+                    if (icon) icon.classList.remove('fa-spin');
+                    if (btn) btn.disabled = false;
+                }
+            }
+
             goToHomeMenu() {
                 this.state = 'MENU';
+                document.getElementById('speed-effect').style.opacity = '0';
                 document.getElementById('hud-layer').classList.add('hidden');
                 document.getElementById('gameover-screen').classList.add('hidden');
                 document.getElementById('pause-screen').classList.add('hidden');
                 document.getElementById('leaderboard-screen').classList.add('hidden');
                 document.getElementById('start-screen').classList.remove('hidden');
                 this.validateNameInputUI();
+                this.cloud.fetchTop100();
             }
 
             togglePause() {
@@ -1593,7 +1635,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                 const pHalfW = this.playerCar.userData.halfWidth;
                 const pHalfL = this.playerCar.userData.halfLength;
 
-                // ตรวจสอบการชนกับรถจราจรปกติ
                 for (let v of this.traffic.vehicles) {
                     const vX = v.mesh.position.x;
                     const vZ = v.mesh.position.z;
@@ -1607,7 +1648,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                     }
                 }
 
-                // ตรวจสอบการชนกับรถสิ่งกีดขวางพิเศษ (Obstacle System)
                 for (let obs of this.traffic.obstacles) {
                     const oX = obs.mesh.position.x;
                     const oZ = obs.mesh.position.z;
@@ -1621,7 +1661,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                     }
                 }
 
-                // ตรวจสอบการเก็บเหรียญรางวัล
                 for (let i = this.traffic.coins.length - 1; i >= 0; i--) {
                     const coin = this.traffic.coins[i];
                     if (Math.abs(pX - coin.position.x) < 1.5 &&
@@ -1642,7 +1681,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
                 const runDurationSec = (performance.now() - this.runStartTime) / 1000;
 
-                // อัปเดตหน้าจอ Game Over ทันที
                 document.getElementById('hud-layer').classList.add('hidden');
                 document.getElementById('gameover-screen').classList.remove('hidden');
                 document.getElementById('new-record-badge').classList.add('hidden');
@@ -1656,7 +1694,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                 const statusEl = document.getElementById('go-save-status');
                 statusEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1 text-cyan-400"></i> กำลังบันทึกคะแนนสู่ฐานข้อมูลอันดับโลก...';
 
-                // บันทึกคะแนนลงฐานข้อมูลออนไลน์
                 const result = await this.cloud.submitScore({
                     score: this.score,
                     distanceKm: this.distanceKm,
@@ -1667,9 +1704,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                 if (result.saved) {
                     if (result.isNewBest) {
                         document.getElementById('new-record-badge').classList.remove('hidden');
-                        statusEl.innerHTML = result.mode === 'standalone'
-                            ? '<i class="fa-solid fa-circle-check mr-1 text-emerald-400"></i> บันทึกสถิติสูงสุดใหม่ในตารางอันดับเรียบร้อย!'
-                            : '<i class="fa-solid fa-circle-check mr-1 text-emerald-400"></i> อัปเดตสถิติสูงสุดใหม่บนตารางโลกสำเร็จ!';
+                        statusEl.innerHTML = '<i class="fa-solid fa-circle-check mr-1 text-emerald-400"></i> อัปเดตสถิติสูงสุดใหม่บนตารางโลกสำเร็จ!';
                     } else {
                         statusEl.innerHTML = '<i class="fa-solid fa-circle-check mr-1 text-cyan-400"></i> บันทึกข้อมูลเรียบร้อย (คงสถิติสูงสุดเดิมของคุณ)';
                     }
@@ -1685,7 +1720,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
             }
 
             renderLeaderboardViews(top100) {
-                const currentUid = this.cloud.user?.uid;
+                const currentUid = this.cloud.getPlayerId();
                 document.getElementById('hud-best').textContent = `${this.cloud.getBestDistance().toFixed(2)} KM`;
 
                 // 1. แสดงตารางย่อ TOP 3 บนหน้า Main Menu และหน้า Game Over
@@ -1714,7 +1749,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                 document.getElementById('leaderboard-list').innerHTML = top3Html;
                 document.getElementById('go-leaderboard').innerHTML = top3Html;
 
-                // 2. แสดงตารางเต็ม GLOBAL TOP 100
+                // 2. แสดงตารางเต็ม GLOBAL TOP 100 (อันดับ 1-100)
                 const tbody = document.getElementById('top100-table-body');
                 if (top100.length === 0) {
                     tbody.innerHTML = `
@@ -1727,7 +1762,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                     return;
                 }
 
-                tbody.innerHTML = top100.map((entry, idx) => {
+                tbody.innerHTML = top100.slice(0, 100).map((entry, idx) => {
                     const rank = idx + 1;
                     const badge = CloudLeaderboardManager.getRankBadge(rank);
                     const isMe = entry.uid === currentUid;
@@ -1770,7 +1805,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
             update(dt) {
                 if (this.state === 'MENU') {
-                    // หมุนกล้องโชว์รถสวยๆ ในหน้าเมนู
                     const t = performance.now() * 0.0005;
                     this.camera.position.x = Math.sin(t) * 4.5;
                     this.camera.position.y = 4.2;
@@ -1782,12 +1816,9 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
                 if (this.state !== 'PLAYING') return;
 
-                // 1. คำนวณระยะทางที่เพิ่มขึ้น (แปลงหน่วย กม./ชม. เป็น กม./วินาที แบบปรับสเกลให้เล่นสนุกและท้าทาย)
-                // หมายเหตุ: คูณตัวเร่งระยะทาง 12 เท่า เพื่อให้ผู้เล่นได้สัมผัสการไต่ระดับทุก 2 กม. ได้อย่างสนุกในแต่ละรอบ
                 const kmPerSecond = (this.speedKmh / 3600) * 12;
                 this.distanceKm += kmPerSecond * dt;
 
-                // 1.5 ระบบสิ่งกีดขวาง: เมื่อขับครบทุก 1 กิโลเมตร ให้สร้างรถสิ่งกีดขวาง 1 คัน
                 const currentObstacleMilestone = Math.floor(this.distanceKm / CONFIG.KM_PER_OBSTACLE);
                 if (currentObstacleMilestone > this.lastObstacleMilestone) {
                     if (this.traffic.spawnObstacleVehicle(this.speedKmh)) {
@@ -1795,7 +1826,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                     }
                 }
 
-                // 2. ระบบความเร็วตามเงื่อนไข: เริ่ม 40 กม./ชม. ทุกๆ 2 กม. เพิ่ม +20 กม./ชม. ไม่มีเพดาน
                 const currentMilestone = Math.floor(this.distanceKm / CONFIG.KM_PER_SPEED_STEP);
                 const targetSpeed = CONFIG.BASE_SPEED_KMH + (currentMilestone * CONFIG.SPEED_INCREMENT_KMH);
 
@@ -1805,7 +1835,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                     this.triggerSpeedUpBanner();
                 }
 
-                // ค่อยๆ เร่งความเร็วไปยังเป้าหมายอย่างนุ่มนวล
                 if (this.speedKmh < targetSpeed) {
                     this.speedKmh = Math.min(targetSpeed, this.speedKmh + 40 * dt);
                 }
@@ -1813,31 +1842,25 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                     this.maxSpeedKmh = this.speedKmh;
                 }
 
-                // 3. คะแนนเพิ่มตามระยะทางและความเร็ว
                 this.score += (this.speedKmh * 0.5) * dt;
 
-                // 4. อัปเดตการเคลื่อนที่ของรถผู้เล่นและการเลี้ยว
                 const targetX = LANE_POSITIONS[this.currentLane];
                 const diffX = targetX - this.playerCar.position.x;
                 this.playerCar.position.x += diffX * Math.min(1, dt * 11);
-                // เอียงตัวรถเล็กน้อยขณะเปลี่ยนเลน
                 this.playerCar.rotation.y = -diffX * 0.12;
                 this.playerCar.rotation.z = diffX * 0.06;
 
-                // หมุนล้อรถผู้เล่น
                 const worldMove = this.speedKmh * CONFIG.WORLD_SCALE * dt;
                 this.playerCar.userData.wheels.forEach(w => {
                     w.rotation.x -= worldMove * 1.8;
                 });
 
-                // 5. กล้องติดตามรถอย่างนุ่มนวล + เอฟเฟกต์ความเร็ว (Dynamic FOV & Speed Lines)
                 const targetCamX = this.playerCar.position.x * 0.65;
                 this.camera.position.x += (targetCamX - this.camera.position.x) * Math.min(1, dt * 6);
                 this.camera.position.y = 4.6 + Math.min(1.2, (this.speedKmh - CONFIG.BASE_SPEED_KMH) * 0.005);
                 this.camera.position.z = 9.2;
                 this.camera.lookAt(this.playerCar.position.x * 0.5, 1.2, -15);
 
-                // ขยายมุมมองภาพ (FOV) และเปิดขอบเอฟเฟกต์เมื่อความเร็วสูง
                 const targetFov = Math.min(85, 60 + (this.speedKmh - CONFIG.BASE_SPEED_KMH) * 0.12);
                 this.camera.fov += (targetFov - this.camera.fov) * dt * 3;
                 this.camera.updateProjectionMatrix();
@@ -1845,7 +1868,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                 const speedEffectOpacity = Math.min(0.85, Math.max(0, (this.speedKmh - 60) / 140));
                 document.getElementById('speed-effect').style.opacity = speedEffectOpacity.toFixed(2);
 
-                // 6. อัปเดตถนน จราจร และการตรวจสอบการชน
                 this.environment.update(worldMove);
                 this.traffic.update(dt, this.speedKmh, this.distanceKm);
                 this.checkCollisions();
@@ -1871,6 +1893,9 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
                 // การควบคุมบนคอมพิวเตอร์ (Keyboard: A/D, ArrowLeft/ArrowRight, ESC)
                 window.addEventListener('keydown', (e) => {
+                    if (document.activeElement && document.activeElement.id === 'player-name-input') {
+                        return;
+                    }
                     if (e.key === 'a' || e.key === 'A' || e.key === 'ArrowLeft') {
                         this.steerLeft();
                         document.getElementById('btn-left').classList.add('pressed');
@@ -1878,6 +1903,11 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                         this.steerRight();
                         document.getElementById('btn-right').classList.add('pressed');
                     } else if (e.key === 'Escape') {
+                        const lbScreen = document.getElementById('leaderboard-screen');
+                        if (!lbScreen.classList.contains('hidden')) {
+                            this.closeLeaderboardModal();
+                            return;
+                        }
                         if (this.state === 'PLAYING' || this.state === 'PAUSED') {
                             this.togglePause();
                         }
@@ -1895,6 +1925,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                 // การควบคุมบนมือถือและเมาส์ (Touch & Click Buttons)
                 const bindTouchBtn = (id, action) => {
                     const btn = document.getElementById(id);
+                    if (!btn) return;
                     btn.addEventListener('pointerdown', (e) => {
                         e.preventDefault();
                         action();
@@ -1919,7 +1950,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                     }
                 }, { passive: true });
 
-                // ปุ่มเมนูต่างๆ
+                // ช่องกรอกชื่อผู้เล่น
                 const nameInput = document.getElementById('player-name-input');
                 nameInput.addEventListener('input', () => this.validateNameInputUI());
                 nameInput.addEventListener('keydown', (e) => {
@@ -1929,17 +1960,18 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                     }
                 });
 
+                // ปุ่มเมนูหลัก หยุดเกม จบเกม และตารางอันดับ
                 document.getElementById('btn-start').addEventListener('click', () => this.startGame());
                 document.getElementById('btn-restart').addEventListener('click', () => this.startGame());
                 document.getElementById('btn-pause').addEventListener('click', () => this.togglePause());
                 document.getElementById('btn-resume').addEventListener('click', () => this.togglePause());
                 document.getElementById('btn-pause-restart').addEventListener('click', () => this.startGame());
+                document.getElementById('btn-pause-home').addEventListener('click', () => this.goToHomeMenu());
 
-                // ปุ่มเปิด/ปิดหน้าต่างตารางอันดับโลก TOP 100 และปุ่มกลับหน้าแรก
                 document.getElementById('btn-leaderboard-main').addEventListener('click', () => this.openLeaderboardModal());
                 document.getElementById('btn-open-leaderboard-menu').addEventListener('click', () => this.openLeaderboardModal());
                 document.getElementById('btn-open-leaderboard-go').addEventListener('click', () => this.openLeaderboardModal());
-                document.getElementById('btn-refresh-lb').addEventListener('click', () => this.renderLeaderboardViews(this.cloud.top100));
+                document.getElementById('btn-refresh-lb').addEventListener('click', () => this.refreshLeaderboardData());
                 document.getElementById('btn-go-home').addEventListener('click', () => this.goToHomeMenu());
                 document.getElementById('btn-lb-home').addEventListener('click', () => this.goToHomeMenu());
                 document.getElementById('btn-lb-play').addEventListener('click', () => this.startGame());
@@ -1951,22 +1983,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
             window.gameInstance = new HighwayRacingGame();
         });
     </script>
-    
-<!-- DORM? No: 3D CAR RACING DEVICE SYSTEM -->
-<script>
-(function () {
-  let playerID = localStorage.getItem("car_racing_player_id");
-
-  if (!playerID) {
-    playerID = crypto.randomUUID();
-    localStorage.setItem("car_racing_player_id", playerID);
-  }
-
-  window.CAR_RACING_PLAYER_ID = playerID;
-
-  console.log("Player ID:", playerID);
-})();
-</script>
-
 </body>
 </html>
+3D Infinite Highway Racing — index.html
