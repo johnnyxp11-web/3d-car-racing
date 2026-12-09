@@ -473,26 +473,26 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
         return rank <= 100 ? '🏆' : '';
     },
 
-    async saveScore(playerName, score, distance, maxSpeed) {
-        const playerID = window.CAR_RACING_PLAYER_ID;
+    async submitScore({ score, distanceKm, maxSpeedKmh }) {
+    const playerID = window.CAR_RACING_PLAYER_ID;
 
-        const { error } = await supabase
-            .from('leaderboard')
-            .insert([{
-                player_id: playerID,
-                player_name: playerName,
-                score: Math.floor(score),
-                distance: Number(distance),
-                max_speed: Math.floor(maxSpeed)
-            }]);
+    const { error } = await supabase
+        .from('leaderboard')
+        .insert([{
+            player_id: playerID,
+            player_name: this.playerName || 'Player',
+            score: Math.floor(score),
+            distance: Number(distanceKm),
+            max_speed: Math.round(maxSpeedKmh)
+        }]);
 
-        if (error) {
-            console.error('Save score error:', error);
-            return false;
-        }
+    if (error) {
+        console.error('Save score error:', error);
+        return false;
+    }
 
-        return true;
-    },
+    return true;
+},
 
     async getTop100() {
         const { data, error } = await supabase
