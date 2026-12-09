@@ -1372,7 +1372,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                 this.container = document.getElementById('game-container');
                 this.sound = new SoundManager();
                 this.cloud = new CloudLeaderboardManager();
-
+                this.cloud = CloudLeaderboardManager;
                 // สถานะเกม: 'MENU', 'PLAYING', 'PAUSED', 'GAMEOVER'
                 this.state = 'MENU';
                 
