@@ -462,17 +462,61 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
         }
 
         // 3. ระบบฐานข้อมูลออนไลน์ (Global Leaderboard & Player Profile via Firebase Firestore)
-        class CloudLeaderboardManager {
-            constructor() {
-                this.db = null;
-                this.auth = null;
-                this.user = null;
-                this.appId = typeof __app_id !== 'undefined' ? __app_id : 'infinite-highway-3d-global';
-                this.top100 = [];
-                this.playerName = '';
-                this.onUpdateCallbacks = [];
-                this.isConnected = false;
-            }
+        class const CloudLeaderboardManager = {
+    top100: [],
+    playerName: '',
+
+    getRankBadge(rank) {
+        if (rank === 1) return '🥇';
+        if (rank === 2) return '🥈';
+        if (rank === 3) return '🥉';
+        return rank <= 100 ? '🏆' : '';
+    },
+
+    async saveScore(playerName, score, distance, maxSpeed) {
+        const playerID = window.CAR_RACING_PLAYER_ID;
+
+        const { error } = await supabase
+            .from('leaderboard')
+            .insert([{
+                player_id: playerID,
+                player_name: playerName,
+                score: Math.floor(score),
+                distance: Number(distance),
+                max_speed: Math.floor(maxSpeed)
+            }]);
+
+        if (error) {
+            console.error('Save score error:', error);
+            return false;
+        }
+
+        return true;
+    },
+
+    async getTop100() {
+        const { data, error } = await supabase
+            .from('leaderboard')
+            .select('*')
+            .order('score', { ascending: false })
+            .limit(100);
+
+        if (error) {
+            console.error('Leaderboard error:', error);
+            return [];
+        }
+
+        this.top100 = data.map(row => ({
+            uid: row.player_id,
+            playerName: row.player_name,
+            score: row.score,
+            distance: Number(row.distance || 0),
+            maxSpeed: row.max_speed || 0
+        }));
+
+        return this.top100;
+    }
+};
 
             // ป้ายรางวัลตามอันดับโลก 1-100
             static getRankBadge(rank) {
